@@ -128,127 +128,132 @@
                     </div>
                 </section>
 
-                <!-- REQUIREMENTS CHECKLIST -->
+                <!-- REQUIREMENTS CHECKLIST (Foldable) -->
                 <section id="requirements" class="card slide-up">
-                    <h2>Requirements Checklist</h2>
-                    <hr>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="margin: 0;">Requirements Checklist</h2>
+                        <button onclick="toggleReqs()" id="toggleReqsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
+                    </div>
+                    <hr style="margin-top: 15px;">
                     <p class="section-desc">Comprehensive checklist of required documentation for all phases of the practicum.</p>
                     
-                    <div style="overflow-x: auto;">
-                        <table class="req-table">
-                            <thead>
-                                <tr>
-                                    <th style="width: 10%;">Phase</th>
-                                    <th style="width: 25%;">Requirement</th>
-                                    <th style="width: 35%;">Document / File Name</th>
-                                    <th style="width: 30%;">Signatories / Remarks</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Before OJT -->
-                                <tr class="bg-before">
-                                    <td rowspan="9" class="phase-col">Before OJT</td>
-                                    <td>Memorandum of Agreement</td>
-                                    <td>Memorandum of Agreement (MOA) ver. OCT 2024</td>
-                                    <td>HTE, Dean, Notary<br><small>8 Original Copy or At least 3 copies of original and 5 Xerox Copy</small></td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Letter of Intent</td>
-                                    <td>Letter of Intent</td>
-                                    <td>OJT Adviser, Chairperson?</td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Letter of Endorsement</td>
-                                    <td>Letter of Endorsement</td>
-                                    <td>OJT Adviser, Chairperson, Dean?</td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Student Waiver</td>
-                                    <td>Student Waiver</td>
-                                    <td>OJT Adviser, Chairperson, Notary</td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Internship Agreement</td>
-                                    <td>Internship Agreement 2024</td>
-                                    <td>HTE</td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Consent Form</td>
-                                    <td>PUP Consent Form</td>
-                                    <td>Student, Parent/Guardian, Notary</td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>CV</td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Insurance</td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-                                <tr class="bg-before">
-                                    <td>Medical Certificate</td>
-                                    <td>Original + Photocopy</td>
-                                    <td></td>
-                                </tr>
+                    <div id="reqWrapper" style="display: none;">
+                        <div style="overflow-x: auto;">
+                            <table class="req-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10%;">Phase</th>
+                                        <th style="width: 25%;">Requirement</th>
+                                        <th style="width: 35%;">Document / File Name</th>
+                                        <th style="width: 30%;">Signatories / Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Before OJT -->
+                                    <tr class="bg-before">
+                                        <td rowspan="9" class="phase-col">Before OJT</td>
+                                        <td>Memorandum of Agreement</td>
+                                        <td>Memorandum of Agreement (MOA) ver. OCT 2024</td>
+                                        <td>HTE, Dean, Notary<br><small>8 Original Copy or At least 3 copies of original and 5 Xerox Copy</small></td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Letter of Intent</td>
+                                        <td>Letter of Intent</td>
+                                        <td>OJT Adviser, Chairperson?</td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Letter of Endorsement</td>
+                                        <td>Letter of Endorsement</td>
+                                        <td>OJT Adviser, Chairperson, Dean?</td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Student Waiver</td>
+                                        <td>Student Waiver</td>
+                                        <td>OJT Adviser, Chairperson, Notary</td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Internship Agreement</td>
+                                        <td>Internship Agreement 2024</td>
+                                        <td>HTE</td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Consent Form</td>
+                                        <td>PUP Consent Form</td>
+                                        <td>Student, Parent/Guardian, Notary</td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>CV</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Insurance</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr class="bg-before">
+                                        <td>Medical Certificate</td>
+                                        <td>Original + Photocopy</td>
+                                        <td></td>
+                                    </tr>
 
-                                <!-- During OJT -->
-                                <tr class="bg-during">
-                                    <td rowspan="3" class="phase-col">During OJT</td>
-                                    <td><del>Daily Attendance</del></td>
-                                    <td><del>CPE_Daily Attendance Report.docx</del></td>
-                                    <td><del>Company Officer in Charge</del></td>
-                                </tr>
-                                <tr class="bg-during">
-                                    <td>Weekly Docu</td>
-                                    <td>Weekly Photo Documentation Report</td>
-                                    <td>Company Officer in Charge</td>
-                                </tr>
-                                <tr class="bg-during">
-                                    <td>Weekly Report</td>
-                                    <td>Weekly Report</td>
-                                    <td>Company Officer in Charge</td>
-                                </tr>
+                                    <!-- During OJT -->
+                                    <tr class="bg-during">
+                                        <td rowspan="3" class="phase-col">During OJT</td>
+                                        <td><del>Daily Attendance</del></td>
+                                        <td><del>CPE_Daily Attendance Report.docx</del></td>
+                                        <td><del>Company Officer in Charge</del></td>
+                                    </tr>
+                                    <tr class="bg-during">
+                                        <td>Weekly Docu</td>
+                                        <td>Weekly Photo Documentation Report</td>
+                                        <td>Company Officer in Charge</td>
+                                    </tr>
+                                    <tr class="bg-during">
+                                        <td>Weekly Report</td>
+                                        <td>Weekly Report</td>
+                                        <td>Company Officer in Charge</td>
+                                    </tr>
 
-                                <!-- After OJT -->
-                                <tr class="bg-after">
-                                    <td rowspan="6" class="phase-col">After OJT</td>
-                                    <td><del>Adviser Eval</del></td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-                                <tr class="bg-after">
-                                    <td>Training Supervisor Form</td>
-                                    <td>CPE_Evaluation Instrument for Training Supervisor.docx</td>
-                                    <td>Student</td>
-                                </tr>
-                                <tr class="bg-after">
-                                    <td>HTE Performance</td>
-                                    <td>CPE_Evaluation Instrument for HTE.docx</td>
-                                    <td>Student</td>
-                                </tr>
-                                <tr class="bg-after">
-                                    <td>OJT_Adviser Performance</td>
-                                    <td>CPE_OJT Adviser Performance Evaluation.docx</td>
-                                    <td>Student</td>
-                                </tr>
-                                <tr class="bg-after">
-                                    <td>Trainee Performace</td>
-                                    <td>CPE_Evaluation Instrument for Student Intern.docx</td>
-                                    <td>Supervisor</td>
-                                </tr>
-                                <tr class="bg-after">
-                                    <td>Performance Evaluation</td>
-                                    <td>CPE_Performance Evaluation Grading System.docx</td>
-                                    <td>Supervisor</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                    <!-- After OJT -->
+                                    <tr class="bg-after">
+                                        <td rowspan="6" class="phase-col">After OJT</td>
+                                        <td><del>Adviser Eval</del></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr class="bg-after">
+                                        <td>Training Supervisor Form</td>
+                                        <td>CPE_Evaluation Instrument for Training Supervisor.docx</td>
+                                        <td>Student</td>
+                                    </tr>
+                                    <tr class="bg-after">
+                                        <td>HTE Performance</td>
+                                        <td>CPE_Evaluation Instrument for HTE.docx</td>
+                                        <td>Student</td>
+                                    </tr>
+                                    <tr class="bg-after">
+                                        <td>OJT_Adviser Performance</td>
+                                        <td>CPE_OJT Adviser Performance Evaluation.docx</td>
+                                        <td>Student</td>
+                                    </tr>
+                                    <tr class="bg-after">
+                                        <td>Trainee Performace</td>
+                                        <td>CPE_Evaluation Instrument for Student Intern.docx</td>
+                                        <td>Supervisor</td>
+                                    </tr>
+                                    <tr class="bg-after">
+                                        <td>Performance Evaluation</td>
+                                        <td>CPE_Performance Evaluation Grading System.docx</td>
+                                        <td>Supervisor</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </section>
 
-                <!-- TIME TRACKING LOGS -->
+                <!-- TIME TRACKING LOGS (Foldable) -->
                 <section id="time-tracking" class="card slide-up">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h2 style="margin: 0;">Time Tracking Logs</h2>
@@ -544,6 +549,24 @@
             document.getElementById('docModal').style.display = 'none';
             document.getElementById('modalIframe').src = ''; // Clear source to stop loading
             document.body.style.overflow = 'auto'; // Restore background scrolling
+        }
+
+        // Function to fold/unfold the requirements checklist
+        function toggleReqs() {
+            const wrapper = document.getElementById('reqWrapper');
+            const btn = document.getElementById('toggleReqsBtn');
+            
+            if (wrapper.style.display === 'none' || wrapper.style.display === '') {
+                wrapper.style.display = 'block';
+                btn.innerHTML = 'Collapse ▲';
+                btn.style.background = '#e2e8f0';
+                btn.style.color = '#334155';
+            } else {
+                wrapper.style.display = 'none';
+                btn.innerHTML = 'Expand ▼';
+                btn.style.background = '#0284c7';
+                btn.style.color = '#ffffff';
+            }
         }
 
         // Function to fold/unfold the logs
