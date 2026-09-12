@@ -82,7 +82,7 @@
                 <li><a href="#dashboard">Dashboard Overview</a></li>
                 <li><a href="#requirements">Requirements Checklist</a></li>
                 <li><a href="#time-tracking">Time Tracking Logs</a></li>
-                <li><a href="#weekly-reports">Weekly Progress Albums</a></li>
+                <li><a href="#weekly-reports">Weekly Progress Summaries</a></li>
                 <li><a href="#documents">Official Clearances</a></li>
             </ul>
 
@@ -149,7 +149,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- Before OJT -->
                                     <tr class="bg-before">
                                         <td rowspan="9" class="phase-col">Before OJT</td>
                                         <td>Memorandum of Agreement</td>
@@ -197,7 +196,6 @@
                                         <td></td>
                                     </tr>
 
-                                    <!-- During OJT -->
                                     <tr class="bg-during">
                                         <td rowspan="3" class="phase-col">During OJT</td>
                                         <td><del>Daily Attendance</del></td>
@@ -215,7 +213,6 @@
                                         <td>Company Officer in Charge</td>
                                     </tr>
 
-                                    <!-- After OJT -->
                                     <tr class="bg-after">
                                         <td rowspan="6" class="phase-col">After OJT</td>
                                         <td><del>Adviser Eval</del></td>
@@ -267,11 +264,11 @@
                     </div>
                 </section>
 
-                <!-- WEEKLY REPORTS -->
+                <!-- WEEKLY REPORTS (Text Descriptions) -->
                 <section id="weekly-reports" class="card slide-up">
-                    <h2>Weekly Progress Albums</h2>
+                    <h2>Weekly Progress Summaries</h2>
                     <hr>
-                    <p class="section-desc">Visual documentation and media archives separated by practicum weeks.</p>
+                    <p class="section-desc">Descriptive summaries of tasks and milestones achieved during each week of the practicum.</p>
                     
                     <div class="album-controls">
                         <button class="nav-arrow" onclick="navigateAlbum('prev')">&#8592; Prev</button>
@@ -281,6 +278,10 @@
                             <button class="week-btn" data-target="album-week2" onclick="showAlbum('album-week2', this)">Week 2</button>
                             <button class="week-btn" data-target="album-week3" onclick="showAlbum('album-week3', this)">Week 3</button>
                             <button class="week-btn" data-target="album-week4" onclick="showAlbum('album-week4', this)">Week 4</button>
+                            <button class="week-btn" data-target="album-week5" onclick="showAlbum('album-week5', this)">Week 5</button>
+                            <button class="week-btn" data-target="album-week6" onclick="showAlbum('album-week6', this)">Week 6</button>
+                            <button class="week-btn" data-target="album-week7" onclick="showAlbum('album-week7', this)">Week 7</button>
+                            <button class="week-btn" data-target="album-week8" onclick="showAlbum('album-week8', this)">Week 8</button>
                         </div>
 
                         <button class="nav-arrow" onclick="navigateAlbum('next')">Next &#8594;</button>
@@ -290,6 +291,10 @@
                     <div id="album-week2" class="album-grid"></div>
                     <div id="album-week3" class="album-grid"></div>
                     <div id="album-week4" class="album-grid"></div>
+                    <div id="album-week5" class="album-grid"></div>
+                    <div id="album-week6" class="album-grid"></div>
+                    <div id="album-week7" class="album-grid"></div>
+                    <div id="album-week8" class="album-grid"></div>
 
                 </section>
 
@@ -313,7 +318,7 @@
         </div>
     </div>
 
-    <!-- FULL SCREEN MODAL OVERLAY -->
+    <!-- FULL SCREEN MODAL OVERLAY (Kept for Documents only) -->
     <div id="docModal">
         <div style="position: absolute; top: 20px; right: 30px;">
             <button class="close-modal-btn" onclick="closeModal()">Close ✖</button>
@@ -329,203 +334,59 @@
 
         // 1. YOUR STATIC TIME LOGS
         const timeLogs = [
-            {
-                date: "08/28/2026",
-                hours: 8,
-                note: "Deployed finalized shipments to drivers and logged new morning orders."
-            },
-            {
-                date: "08/27/2026",
-                hours: 8,
-                note: "Checked hardware of office computers and fixed a minor Wi-Fi connection issue."
-            },
-            {
-                date: "08/26/2026",
-                hours: 4,
-                note: "Backtracked delayed shipments from the week and checked website speed."
-            },
-            {
-                date: "08/25/2026",
-                hours: 8,
-                note: "Inserted daily orders into the database and deployed shipments to drivers."
-            },
-            {
-                date: "08/20/2026",
-                hours: 8,
-                note: "Performed network troubleshooting to fix Wi-Fi connection and logged orders."
-            },
-            {
-                date: "08/12/2026",
-                hours: 2,
-                note: "Checked website speed metrics and backtracked missing shipment logs."
-            },
-            {
-                date: "08/10/2026",
-                hours: 8,
-                note: "Inserted a large batch of weekend orders and checked computer hardware."
-            },
-            {
-                date: "08/07/2026",
-                hours: 4,
-                note: "Deployed shipments to delivery drivers and logged updated tracking data."
-            },
-            {
-                date: "08/06/2026",
-                hours: 6,
-                note: "Checked website speed metrics and backtracked delayed shipments for the logistics team."
-            },
-            {
-                date: "08/04/2026",
-                hours: 8,
-                note: "Logged incoming orders and deployed finalized shipments to drivers."
-            },
-            {
-                date: "08/03/2026",
-                hours: 4, 
-                note: "Fixed localized Wi-Fi connection issues and inserted morning orders."
-            },
-            {
-                date: "07/30/2026",
-                hours: 8,
-                note: "Performed routine hardware checks on office computers and inserted daily orders."
-            },
-            {
-                date: "07/29/2026",
-                hours: 8,
-                note: "Backtracked pending shipments and monitored website loading speeds during peak traffic."
-            },
-            {
-                date: "07/28/2026",
-                hours: 8,
-                note: "Logged new orders into the system and coordinated with drivers to deploy shipments."
-            },
-            {
-                date: "07/27/2026",
-                hours: 8,
-                note: "Troubleshot and fixed a Wi-Fi connection drop, then backtracked weekend shipments."
-            },
-            {
-                date: "07/24/2026",
-                hours: 7,
-                note: "Inserted new merchandise orders and checked hardware performance on workstation computers."
-            },
-            {
-                date: "07/23/2026",
-                hours: 4,
-                note: "Deployed morning shipments to drivers and logged updated tracking data."
-            },
-            {
-                date: "07/22/2026",
-                hours: 8,
-                note: "Tested website speed optimization and backtracked missing shipment logs."
-            },
-            {
-                date: "07/21/2026",
-                hours: 8,
-                note: "Logged daily orders and performed hardware maintenance checks on office terminals."
-            },
-            {
-                date: "07/20/2026",
-                hours: 8,
-                note: "Inserted weekend batch orders and deployed assigned shipments to the delivery drivers."
-            },
-            {
-                date: "07/17/2026",
-                hours: 8,
-                note: "Fixed Wi-Fi connection instability in the main office and logged afternoon orders."
-            },
-            {
-                date: "07/16/2026",
-                hours: 8,
-                note: "Backtracked several problematic shipments and checked website performance."
-            },
-            {
-                date: "07/15/2026",
-                hours: 8,
-                note: "Deployed mid-week shipments to drivers and inserted updated order data into the system."
-            },
-            {
-                date: "07/14/2026",
-                hours: 8,
-                note: "Checked hardware components on faulty computers and logged incoming requests."
-            },
-            {
-                date: "07/13/2026",
-                hours: 8,
-                note: "Inserted a large batch of weekend orders and backtracked delivery statuses."
-            },
-            {
-                date: "07/10/2026",
-                hours: 7,
-                note: "Tested network reliability after fixing a Wi-Fi issue and logged daily shipments."
-            },
-            {
-                date: "07/09/2026",
-                hours: 8,
-                note: "Deployed shipments to delivery drivers and monitored the company website speed."
-            },
-            {
-                date: "07/08/2026",
-                hours: 8,
-                note: "Inserted new orders into the database and checked basic computer hardware functionality."
-            },
-            {
-                date: "07/07/2026",
-                hours: 5,
-                note: "Completed company orientation and began logging initial order data."
-            }
+            { date: "08/28/2026", hours: 8, note: "Deployed finalized shipments to drivers and logged new morning orders." },
+            { date: "08/27/2026", hours: 8, note: "Checked hardware of office computers and fixed a minor Wi-Fi connection issue." },
+            { date: "08/26/2026", hours: 4, note: "Backtracked delayed shipments from the week and checked website speed." },
+            { date: "08/25/2026", hours: 8, note: "Inserted daily orders into the database and deployed shipments to drivers." },
+            { date: "08/20/2026", hours: 8, note: "Performed network troubleshooting to fix Wi-Fi connection and logged orders." },
+            { date: "08/12/2026", hours: 2, note: "Checked website speed metrics and backtracked missing shipment logs." },
+            { date: "08/10/2026", hours: 8, note: "Inserted a large batch of weekend orders and checked computer hardware." },
+            { date: "08/07/2026", hours: 4, note: "Deployed shipments to delivery drivers and logged updated tracking data." },
+            { date: "08/06/2026", hours: 6, note: "Checked website speed metrics and backtracked delayed shipments for the logistics team." },
+            { date: "08/04/2026", hours: 8, note: "Logged incoming orders and deployed finalized shipments to drivers." },
+            { date: "08/03/2026", hours: 4, note: "Fixed localized Wi-Fi connection issues and inserted morning orders." },
+            { date: "07/30/2026", hours: 8, note: "Performed routine hardware checks on office computers and inserted daily orders." },
+            { date: "07/29/2026", hours: 8, note: "Backtracked pending shipments and monitored website loading speeds during peak traffic." },
+            { date: "07/28/2026", hours: 8, note: "Logged new orders into the system and coordinated with drivers to deploy shipments." },
+            { date: "07/27/2026", hours: 8, note: "Troubleshot and fixed a Wi-Fi connection drop, then backtracked weekend shipments." },
+            { date: "07/24/2026", hours: 7, note: "Inserted new merchandise orders and checked hardware performance on workstation computers." },
+            { date: "07/23/2026", hours: 4, note: "Deployed morning shipments to drivers and logged updated tracking data." },
+            { date: "07/22/2026", hours: 8, note: "Tested website speed optimization and backtracked missing shipment logs." },
+            { date: "07/21/2026", hours: 8, note: "Logged daily orders and performed hardware maintenance checks on office terminals." },
+            { date: "07/20/2026", hours: 8, note: "Inserted weekend batch orders and deployed assigned shipments to the delivery drivers." },
+            { date: "07/17/2026", hours: 8, note: "Fixed Wi-Fi connection instability in the main office and logged afternoon orders." },
+            { date: "07/16/2026", hours: 8, note: "Backtracked several problematic shipments and checked website performance." },
+            { date: "07/15/2026", hours: 8, note: "Deployed mid-week shipments to drivers and inserted updated order data into the system." },
+            { date: "07/14/2026", hours: 8, note: "Checked hardware components on faulty computers and logged incoming requests." },
+            { date: "07/13/2026", hours: 8, note: "Inserted a large batch of weekend orders and backtracked delivery statuses." },
+            { date: "07/10/2026", hours: 7, note: "Tested network reliability after fixing a Wi-Fi issue and logged daily shipments." },
+            { date: "07/09/2026", hours: 8, note: "Deployed shipments to delivery drivers and monitored the company website speed." },
+            { date: "07/08/2026", hours: 8, note: "Inserted new orders into the database and checked basic computer hardware functionality." },
+            { date: "07/07/2026", hours: 5, note: "Completed company orientation and began logging initial order data." }
         ];
 
         // 2. YOUR LOCAL DOCUMENTS
         const officialDocuments = [
-            {
-                title: "Internship Agreement",
-                desc: "Official agreement for 2014 template",
-                url: "internship_agreement.pdf"
-            },
-            {
-                title: "Letter of Endorsement",
-                desc: "University endorsement letter",
-                url: "letter_of_endorsement.pdf"
-            },
-            {
-                title: "Letter of Intent",
-                desc: "Student letter of intent",
-                url: "letter_of_intent.pdf"
-            },
-            {
-                title: "Memorandum of Agreement",
-                desc: "Signed MOA between company and university",
-                url: "moa.pdf" 
-            },
-            {
-                title: "PUP Consent Form",
-                desc: "Parent/Guardian consent form",
-                url: "pup_consent.pdf"
-            },
-            {
-                title: "Student Waiver",
-                desc: "Official university waiver",
-                url: "student_waiver.pdf"
-            },
-            {
-                title: "Medical Certificate",
-                desc: "Official medical clearance for practicum",
-                url: "medical_certificate.pdf"
-            },
-            {
-                title: "Insurance Policy",
-                desc: "Student insurance coverage",
-                url: "insurance.pdf"
-            }
+            { title: "Internship Agreement", desc: "Official agreement for 2014 template", url: "internship_agreement.pdf" },
+            { title: "Letter of Endorsement", desc: "University endorsement letter", url: "letter_of_endorsement.pdf" },
+            { title: "Letter of Intent", desc: "Student letter of intent", url: "letter_of_intent.pdf" },
+            { title: "Memorandum of Agreement", desc: "Signed MOA between company and university", url: "moa.pdf" },
+            { title: "PUP Consent Form", desc: "Parent/Guardian consent form", url: "pup_consent.pdf" },
+            { title: "Student Waiver", desc: "Official university waiver", url: "student_waiver.pdf" },
+            { title: "Medical Certificate", desc: "Official medical clearance for practicum", url: "medical_certificate.pdf" },
+            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" }
         ];
 
-        // 3. YOUR WEEKLY IMAGES 
-        const weeklyImages = {
-            "album-week1": [],
-            "album-week2": [],
-            "album-week3": [],
-            "album-week4": []
+        // 3. YOUR WEEKLY SUMMARIES (Generated from logs)
+        const weeklySummaries = {
+            "album-week1": "For the first week, I completed the company orientation and familiarized myself with the logistics database. Key tasks included logging initial order data, checking basic computer hardware functionality, deploying shipments to delivery drivers, and testing network reliability after resolving a minor Wi-Fi issue.",
+            "album-week2": "During my second week, I handled a large batch of weekend orders and backtracked delivery statuses. I also performed hardware checks on faulty office computers, coordinated with drivers for mid-week shipment deployments, and resolved Wi-Fi connection instability in the main office.",
+            "album-week3": "This week focused on speed optimization and maintenance. I tested the company's website speed, performed hardware maintenance checks on office terminals, inserted new merchandise orders into the system, and ensured updated tracking data was logged properly.",
+            "album-week4": "My fourth week involved heavy database management and network monitoring. I monitored website loading speeds during peak traffic, troubleshot a localized Wi-Fi connection drop, backtracked weekend shipments, and performed routine hardware checks on the workstations.",
+            "album-week5": "Entering the second month of my OJT, I focused on supporting the logistics team by backtracking delayed shipments. I also fixed localized Wi-Fi connection issues, logged incoming orders, and checked website speed metrics.",
+            "album-week6": "This week, I processed a large batch of weekend orders and checked computer hardware across the office. I also performed network troubleshooting to fix Wi-Fi connections and backtracked missing shipment logs to ensure data accuracy.",
+            "album-week7": "During the seventh week, I continued inserting daily orders into the database and deploying shipments to drivers. I also checked the hardware of office computers, fixed minor Wi-Fi connection issues, and backtracked delayed shipments from the week.",
+            "album-week8": "For my final week, I will focus on wrapping up all remaining pending shipments, completing final hardware diagnostics on office terminals, and turning over all documentation and performance evaluation forms to my training supervisor."
         };
 
 
@@ -534,28 +395,26 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderLogs();
             renderDocuments();
-            renderAlbums();
+            renderSummaries();
             updateTotalHoursCount();
         });
 
-        // Modal Functions
+        // Modal Functions for Documents
         function openModal(url) {
             document.getElementById('modalIframe').src = url;
             document.getElementById('docModal').style.display = 'block';
-            document.body.style.overflow = 'hidden'; // Stop background scrolling
+            document.body.style.overflow = 'hidden'; 
         }
 
         function closeModal() {
             document.getElementById('docModal').style.display = 'none';
-            document.getElementById('modalIframe').src = ''; // Clear source to stop loading
-            document.body.style.overflow = 'auto'; // Restore background scrolling
+            document.getElementById('modalIframe').src = ''; 
+            document.body.style.overflow = 'auto'; 
         }
 
-        // Function to fold/unfold the requirements checklist
         function toggleReqs() {
             const wrapper = document.getElementById('reqWrapper');
             const btn = document.getElementById('toggleReqsBtn');
-            
             if (wrapper.style.display === 'none' || wrapper.style.display === '') {
                 wrapper.style.display = 'block';
                 btn.innerHTML = 'Collapse ▲';
@@ -569,11 +428,9 @@
             }
         }
 
-        // Function to fold/unfold the logs
         function toggleLogs() {
             const container = document.getElementById('logContainer');
             const btn = document.getElementById('toggleLogsBtn');
-            
             if (container.style.display === 'none' || container.style.display === '') {
                 container.style.display = 'block';
                 btn.innerHTML = 'Collapse ▲';
@@ -587,11 +444,9 @@
             }
         }
 
-        // Function to fold/unfold the documents
         function toggleDocs() {
             const wrapper = document.getElementById('docsWrapper');
             const btn = document.getElementById('toggleDocsBtn');
-            
             if (wrapper.style.display === 'none' || wrapper.style.display === '') {
                 wrapper.style.display = 'block';
                 btn.innerHTML = 'Collapse ▲';
@@ -608,12 +463,10 @@
         function renderLogs() {
             const container = document.getElementById('logContainer');
             container.innerHTML = '';
-            
             if (timeLogs.length === 0) {
                 container.innerHTML = '<div class="empty-state">No time logs recorded yet.</div>';
                 return;
             }
-
             timeLogs.forEach(log => {
                 container.innerHTML += `
                     <div class="log-entry">
@@ -630,12 +483,10 @@
         function renderDocuments() {
             const container = document.getElementById('docGridContainer');
             container.innerHTML = '';
-            
             if (officialDocuments.length === 0) {
                 container.innerHTML = '<div class="empty-state">No official documents uploaded yet.</div>';
                 return;
             }
-
             officialDocuments.forEach(doc => {
                 const safeUrl = encodeURI(doc.url);
                 container.innerHTML += `
@@ -660,22 +511,19 @@
             });
         }
 
-        function renderAlbums() {
-            for (const [weekId, images] of Object.entries(weeklyImages)) {
+        function renderSummaries() {
+            for (const [weekId, description] of Object.entries(weeklySummaries)) {
                 const targetAlbum = document.getElementById(weekId);
                 if (targetAlbum) {
                     targetAlbum.innerHTML = '';
-                    if (images.length === 0) {
-                        targetAlbum.innerHTML = '<div class="empty-state">No media uploaded for this week yet.</div>';
+                    if (!description || description === "") {
+                        targetAlbum.innerHTML = '<div class="empty-state">No summary provided for this week yet.</div>';
                     } else {
-                        images.forEach(img => {
-                            targetAlbum.innerHTML += `
-                                <div class="image-frame">
-                                    <img src="${img.url}" alt="OJT Documentation">
-                                    <div class="frame-caption">${img.caption || 'Practicum Log'}</div>
-                                </div>
-                            `;
-                        });
+                        targetAlbum.innerHTML = `
+                            <div style="padding: 24px; margin-top: 15px; font-size: 1.05rem; line-height: 1.6; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; color: #334155;">
+                                ${description}
+                            </div>
+                        `;
                     }
                 }
             }
@@ -683,15 +531,12 @@
 
         function updateTotalHoursCount() {
             const totalRendered = timeLogs.reduce((acc, curr) => acc + parseFloat(curr.hours || 0), 0);
-            
             const coverDisplay = document.getElementById('coverHoursDisplay');
             if(coverDisplay) coverDisplay.innerText = `${totalRendered} / ${TARGET_HOURS}`;
-
             const percentage = Math.min(Math.round((totalRendered / TARGET_HOURS) * 100), 100);
             const bar = document.getElementById('sidebarProgressBar');
             const text = document.getElementById('sidebarHoursText');
             const status = document.getElementById('sidebarStatusText');
-
             if(bar) bar.style.width = `${percentage}%`;
             if(text) text.innerText = `${totalRendered} / ${TARGET_HOURS} Hrs`;
             if(status) {
@@ -702,10 +547,8 @@
         function showAlbum(albumId, buttonComponent) {
             const albums = document.querySelectorAll('.album-grid');
             albums.forEach(album => album.classList.remove('active-album'));
-            
             const buttons = document.querySelectorAll('.week-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
-            
             document.getElementById(albumId).classList.add('active-album');
             buttonComponent.classList.add('active');
         }
@@ -716,7 +559,6 @@
             let newIndex = direction === 'prev' 
                 ? (currentIndex > 0 ? currentIndex - 1 : buttons.length - 1)
                 : (currentIndex < buttons.length - 1 ? currentIndex + 1 : 0);
-
             const targetButton = buttons[newIndex];
             const targetAlbumId = targetButton.getAttribute('data-target');
             showAlbum(targetAlbumId, targetButton);
