@@ -6,15 +6,6 @@
     <title>OJT Documentation Portfolio | Adrian C. Layson</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Custom Table Styles */
-        .req-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 15px; }
-        .req-table th, .req-table td { border: 1px solid #cbd5e1; padding: 10px; }
-        .req-table th { background: #f1f5f9; font-weight: bold; text-align: left; }
-        .phase-col { font-weight: bold; text-align: center; vertical-align: middle; }
-        .bg-before { background-color: #dbeafe; }
-        .bg-during { background-color: #fef08a; }
-        .bg-after { background-color: #dcfce7; }
-        
         /* Modal Styles */
         #docModal {
             display: none; 
@@ -48,6 +39,18 @@
             transition: 0.2s;
         }
         .close-modal-btn:hover { background: #dc2626; }
+        
+        /* Section Headers for Documents */
+        .phase-header {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            font-size: 1.25rem;
+            color: #1e293b;
+        }
+        .header-before { border-bottom: 3px solid #3b82f6; }
+        .header-during { border-bottom: 3px solid #eab308; }
+        .header-after { border-bottom: 3px solid #22c55e; }
     </style>
 </head>
 <body>
@@ -80,7 +83,6 @@
 
             <ul class="nav-links">
                 <li><a href="#dashboard">Dashboard Overview</a></li>
-                <li><a href="#requirements">Requirements Checklist</a></li>
                 <li><a href="#time-tracking">Time Tracking Logs</a></li>
                 <li><a href="#weekly-reports">Weekly Progress Summaries</a></li>
                 <li><a href="#documents">Official Clearances</a></li>
@@ -125,128 +127,6 @@
                         <p><strong>Host Company:</strong> Yek Yeu Merchandising, Inc.</p>
                         <p><strong>Office Location:</strong> 500 San Fernando St., Binondo, Manila</p>
                         <p><strong>Portfolio Status:</strong> Active Documentation Repository</p>
-                    </div>
-                </section>
-
-                <!-- REQUIREMENTS CHECKLIST (Foldable) -->
-                <section id="requirements" class="card slide-up">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin: 0;">Requirements Checklist</h2>
-                        <button onclick="toggleReqs()" id="toggleReqsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
-                    </div>
-                    <hr style="margin-top: 15px;">
-                    <p class="section-desc">Comprehensive checklist of required documentation for all phases of the practicum.</p>
-                    
-                    <div id="reqWrapper" style="display: none;">
-                        <div style="overflow-x: auto;">
-                            <table class="req-table">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 10%;">Phase</th>
-                                        <th style="width: 25%;">Requirement</th>
-                                        <th style="width: 35%;">Document / File Name</th>
-                                        <th style="width: 30%;">Signatories / Remarks</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="bg-before">
-                                        <td rowspan="9" class="phase-col">Before OJT</td>
-                                        <td>Memorandum of Agreement</td>
-                                        <td>Memorandum of Agreement (MOA) ver. OCT 2024</td>
-                                        <td>HTE, Dean, Notary<br><small>8 Original Copy or At least 3 copies of original and 5 Xerox Copy</small></td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Letter of Intent</td>
-                                        <td>Letter of Intent</td>
-                                        <td>OJT Adviser, Chairperson?</td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Letter of Endorsement</td>
-                                        <td>Letter of Endorsement</td>
-                                        <td>OJT Adviser, Chairperson, Dean?</td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Student Waiver</td>
-                                        <td>Student Waiver</td>
-                                        <td>OJT Adviser, Chairperson, Notary</td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Internship Agreement</td>
-                                        <td>Internship Agreement 2024</td>
-                                        <td>HTE</td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Consent Form</td>
-                                        <td>PUP Consent Form</td>
-                                        <td>Student, Parent/Guardian, Notary</td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>CV</td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Insurance</td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr class="bg-before">
-                                        <td>Medical Certificate</td>
-                                        <td>Original + Photocopy</td>
-                                        <td></td>
-                                    </tr>
-
-                                    <tr class="bg-during">
-                                        <td rowspan="3" class="phase-col">During OJT</td>
-                                        <td><del>Daily Attendance</del></td>
-                                        <td><del>CPE_Daily Attendance Report.docx</del></td>
-                                        <td><del>Company Officer in Charge</del></td>
-                                    </tr>
-                                    <tr class="bg-during">
-                                        <td>Weekly Docu</td>
-                                        <td>Weekly Photo Documentation Report</td>
-                                        <td>Company Officer in Charge</td>
-                                    </tr>
-                                    <tr class="bg-during">
-                                        <td>Weekly Report</td>
-                                        <td>Weekly Report</td>
-                                        <td>Company Officer in Charge</td>
-                                    </tr>
-
-                                    <tr class="bg-after">
-                                        <td rowspan="6" class="phase-col">After OJT</td>
-                                        <td><del>Adviser Eval</del></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr class="bg-after">
-                                        <td>Training Supervisor Form</td>
-                                        <td>CPE_Evaluation Instrument for Training Supervisor.docx</td>
-                                        <td>Student</td>
-                                    </tr>
-                                    <tr class="bg-after">
-                                        <td>HTE Performance</td>
-                                        <td>CPE_Evaluation Instrument for HTE.docx</td>
-                                        <td>Student</td>
-                                    </tr>
-                                    <tr class="bg-after">
-                                        <td>OJT_Adviser Performance</td>
-                                        <td>CPE_OJT Adviser Performance Evaluation.docx</td>
-                                        <td>Student</td>
-                                    </tr>
-                                    <tr class="bg-after">
-                                        <td>Trainee Performace</td>
-                                        <td>CPE_Evaluation Instrument for Student Intern.docx</td>
-                                        <td>Supervisor</td>
-                                    </tr>
-                                    <tr class="bg-after">
-                                        <td>Performance Evaluation</td>
-                                        <td>CPE_Performance Evaluation Grading System.docx</td>
-                                        <td>Supervisor</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
                     </div>
                 </section>
 
@@ -298,19 +178,26 @@
 
                 </section>
 
-                <!-- OFFICIAL DOCUMENTS (Foldable) -->
+                <!-- OFFICIAL DOCUMENTS (Foldable & Categorized) -->
                 <section id="documents" class="card slide-up">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h2 style="margin: 0;">Official Clearances</h2>
                         <button onclick="toggleDocs()" id="toggleDocsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
                     </div>
                     <hr style="margin-top: 15px;">
-                    <p class="section-desc">Required practicum documentation available for review.</p>
+                    <p class="section-desc">Required practicum documentation categorized by pre-OJT, ongoing, and post-OJT phases.</p>
                     
                     <div id="docsWrapper" style="display: none;">
-                        <div class="doc-grid" id="docGridContainer">
-                            <!-- Documents will be injected here by JavaScript -->
-                        </div>
+                        
+                        <h3 class="phase-header header-before">Phase 1: Before OJT</h3>
+                        <div class="doc-grid" id="docGridBefore"></div>
+
+                        <h3 class="phase-header header-during">Phase 2: During OJT</h3>
+                        <div class="doc-grid" id="docGridDuring"></div>
+
+                        <h3 class="phase-header header-after">Phase 3: After OJT</h3>
+                        <div class="doc-grid" id="docGridAfter"></div>
+
                     </div>
                 </section>
 
@@ -318,7 +205,7 @@
         </div>
     </div>
 
-    <!-- FULL SCREEN MODAL OVERLAY (Kept for Documents only) -->
+    <!-- FULL SCREEN MODAL OVERLAY -->
     <div id="docModal">
         <div style="position: absolute; top: 20px; right: 30px;">
             <button class="close-modal-btn" onclick="closeModal()">Close ✖</button>
@@ -365,8 +252,8 @@
             { date: "07/07/2026", hours: 5, note: "Completed company orientation and began logging initial order data." }
         ];
 
-        // 2. YOUR LOCAL DOCUMENTS
-        const officialDocuments = [
+        // 2. YOUR LOCAL DOCUMENTS (Categorized by Phase)
+        const docsBefore = [
             { title: "Internship Agreement", desc: "Official agreement for 2014 template", url: "internship_agreement.pdf" },
             { title: "Letter of Endorsement", desc: "University endorsement letter", url: "letter_of_endorsement.pdf" },
             { title: "Letter of Intent", desc: "Student letter of intent", url: "letter_of_intent.pdf" },
@@ -374,8 +261,23 @@
             { title: "PUP Consent Form", desc: "Parent/Guardian consent form", url: "pup_consent.pdf" },
             { title: "Student Waiver", desc: "Official university waiver", url: "student_waiver.pdf" },
             { title: "Medical Certificate", desc: "Official medical clearance for practicum", url: "medical_certificate.pdf" },
-            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" }
+            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" },
+            { title: "Curriculum Vitae", desc: "Student CV", url: "cv.pdf" }
         ];
+
+        const docsDuring = [
+            { title: "Daily Attendance Report", desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf" },
+            { title: "Weekly Photo Documentation", desc: "Compiled weekly photo report", url: "weekly_photo_docu.pdf" }
+        ];
+
+        const docsAfter = [
+            { title: "Training Supervisor Evaluation", desc: "CPE_Evaluation Instrument for Training Supervisor", url: "supervisor_eval.pdf" },
+            { title: "HTE Performance Evaluation", desc: "CPE_Evaluation Instrument for HTE", url: "hte_eval.pdf" },
+            { title: "OJT Adviser Evaluation", desc: "CPE_OJT Adviser Performance Evaluation", url: "adviser_eval.pdf" },
+            { title: "Student Intern Evaluation", desc: "CPE_Evaluation Instrument for Student Intern", url: "intern_eval.pdf" },
+            { title: "Grading System Form", desc: "CPE_Performance Evaluation Grading System", url: "grading_system.pdf" }
+        ];
+
 
         // 3. YOUR WEEKLY SUMMARIES (Generated from logs)
         const weeklySummaries = {
@@ -410,22 +312,6 @@
             document.getElementById('docModal').style.display = 'none';
             document.getElementById('modalIframe').src = ''; 
             document.body.style.overflow = 'auto'; 
-        }
-
-        function toggleReqs() {
-            const wrapper = document.getElementById('reqWrapper');
-            const btn = document.getElementById('toggleReqsBtn');
-            if (wrapper.style.display === 'none' || wrapper.style.display === '') {
-                wrapper.style.display = 'block';
-                btn.innerHTML = 'Collapse ▲';
-                btn.style.background = '#e2e8f0';
-                btn.style.color = '#334155';
-            } else {
-                wrapper.style.display = 'none';
-                btn.innerHTML = 'Expand ▼';
-                btn.style.background = '#0284c7';
-                btn.style.color = '#ffffff';
-            }
         }
 
         function toggleLogs() {
@@ -480,14 +366,17 @@
             });
         }
 
-        function renderDocuments() {
-            const container = document.getElementById('docGridContainer');
+        // Generic function to render a specific category of documents
+        function renderDocumentCategory(docsArray, containerId) {
+            const container = document.getElementById(containerId);
             container.innerHTML = '';
-            if (officialDocuments.length === 0) {
-                container.innerHTML = '<div class="empty-state">No official documents uploaded yet.</div>';
+            
+            if (docsArray.length === 0) {
+                container.innerHTML = '<div class="empty-state">No documents uploaded for this phase yet.</div>';
                 return;
             }
-            officialDocuments.forEach(doc => {
+
+            docsArray.forEach(doc => {
                 const safeUrl = encodeURI(doc.url);
                 container.innerHTML += `
                     <div class="doc-item">
@@ -509,6 +398,12 @@
                     </div>
                 `;
             });
+        }
+
+        function renderDocuments() {
+            renderDocumentCategory(docsBefore, 'docGridBefore');
+            renderDocumentCategory(docsDuring, 'docGridDuring');
+            renderDocumentCategory(docsAfter, 'docGridAfter');
         }
 
         function renderSummaries() {
