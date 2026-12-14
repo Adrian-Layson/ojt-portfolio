@@ -6,64 +6,40 @@
     <title>OJT Documentation Portfolio | Adrian C. Layson</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Modal Styles */
-        #docModal {
-            display: none; 
-            position: fixed; 
-            z-index: 9999; 
-            left: 0; 
-            top: 0; 
-            width: 100%; 
-            height: 100%; 
-            background-color: rgba(15, 23, 42, 0.9); 
-            backdrop-filter: blur(4px);
+        /* Section Headers for Documents */
+        .phase-header {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            font-size: 1.25rem;
+            color: #1e293b;
         }
-        .modal-container {
-            width: 90%; 
-            height: 85%; 
-            margin: 60px auto 0; 
-            background: white; 
-            border-radius: 8px; 
-            overflow: hidden; 
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
-        .close-modal-btn {
-            background: #ef4444; 
-            color: white; 
-            border: none; 
-            padding: 10px 20px; 
-            border-radius: 6px; 
-            font-size: 16px; 
-            font-weight: bold; 
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .close-modal-btn:hover { background: #dc2626; }
+        .header-before { border-bottom: 3px solid #3b82f6; }
+        .header-during { border-bottom: 3px solid #eab308; }
+        .header-after { border-bottom: 3px solid #22c55e; }
 
-        /* Prevent Week 1-11 selector from pushing Next button out of bounds */
-        .album-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
+        /* Scrollable Containers for Time Logs & Weekly Summaries */
+        .scrollable-feed {
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-top: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 #f1f5f9;
         }
-        .week-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            flex: 1 1 auto;
-            justify-content: center;
-            min-width: 0;
+        .scrollable-feed::-webkit-scrollbar {
+            width: 8px;
         }
-        .week-selector .week-btn {
-            padding: 6px 10px;
-            font-size: 0.85rem;
-            white-space: nowrap;
+        .scrollable-feed::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
         }
-        .nav-arrow {
-            flex-shrink: 0;
-            white-space: nowrap;
+        .scrollable-feed::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+        .scrollable-feed::-webkit-scrollbar-thumb:hover {
+            background-color: #64748b;
         }
     </style>
 </head>
@@ -144,7 +120,7 @@
                     </div>
                 </section>
 
-                <!-- TIME TRACKING LOGS (Foldable) -->
+                <!-- TIME TRACKING LOGS (Foldable & Scrollable) -->
                 <section id="time-tracking" class="card slide-up">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h2 style="margin: 0;">Time Tracking Logs</h2>
@@ -153,78 +129,49 @@
                     <hr style="margin-top: 15px;">
                     <p class="section-desc">Chronological record of hours rendered and specific daily deliverables.</p>
                     
-                    <div id="logContainer" class="log-container" style="display: none;">
+                    <div id="logContainer" class="log-container scrollable-feed" style="display: none;">
                         <!-- Logs will be injected here by JavaScript -->
                     </div>
                 </section>
 
-                <!-- WEEKLY REPORTS (Text Descriptions) -->
+                <!-- WEEKLY PROGRESS SUMMARIES (Foldable & Scrollable) -->
                 <section id="weekly-reports" class="card slide-up">
-                    <h2>Weekly Progress Summaries</h2>
-                    <hr>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="margin: 0;">Weekly Progress Summaries</h2>
+                        <button onclick="toggleSummaries()" id="toggleSummariesBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
+                    </div>
+                    <hr style="margin-top: 15px;">
                     <p class="section-desc">Descriptive summaries of tasks and milestones achieved during each week of the practicum.</p>
                     
-                    <div class="album-controls">
-                        <button class="nav-arrow" onclick="navigateAlbum('prev')">&#8592; Prev</button>
-                        
-                        <div class="week-selector">
-                            <button class="week-btn active" data-target="album-week1" onclick="showAlbum('album-week1', this)">Week 1</button>
-                            <button class="week-btn" data-target="album-week2" onclick="showAlbum('album-week2', this)">Week 2</button>
-                            <button class="week-btn" data-target="album-week3" onclick="showAlbum('album-week3', this)">Week 3</button>
-                            <button class="week-btn" data-target="album-week4" onclick="showAlbum('album-week4', this)">Week 4</button>
-                            <button class="week-btn" data-target="album-week5" onclick="showAlbum('album-week5', this)">Week 5</button>
-                            <button class="week-btn" data-target="album-week6" onclick="showAlbum('album-week6', this)">Week 6</button>
-                            <button class="week-btn" data-target="album-week7" onclick="showAlbum('album-week7', this)">Week 7</button>
-                            <button class="week-btn" data-target="album-week8" onclick="showAlbum('album-week8', this)">Week 8</button>
-                            <button class="week-btn" data-target="album-week9" onclick="showAlbum('album-week9', this)">Week 9</button>
-                            <button class="week-btn" data-target="album-week10" onclick="showAlbum('album-week10', this)">Week 10</button>
-                            <button class="week-btn" data-target="album-week11" onclick="showAlbum('album-week11', this)">Week 11</button>
-                        </div>
-
-                        <button class="nav-arrow" onclick="navigateAlbum('next')">Next &#8594;</button>
+                    <div id="summaryContainer" class="log-container scrollable-feed" style="display: none;">
+                        <!-- Weekly summaries will be injected here by JavaScript -->
                     </div>
-
-                    <div id="album-week1" class="album-grid active-album"></div>
-                    <div id="album-week2" class="album-grid"></div>
-                    <div id="album-week3" class="album-grid"></div>
-                    <div id="album-week4" class="album-grid"></div>
-                    <div id="album-week5" class="album-grid"></div>
-                    <div id="album-week6" class="album-grid"></div>
-                    <div id="album-week7" class="album-grid"></div>
-                    <div id="album-week8" class="album-grid"></div>
-                    <div id="album-week9" class="album-grid"></div>
-                    <div id="album-week10" class="album-grid"></div>
-                    <div id="album-week11" class="album-grid"></div>
-
                 </section>
 
-                <!-- OFFICIAL DOCUMENTS (Foldable) -->
+                <!-- OFFICIAL DOCUMENTS (Foldable & Categorized) -->
                 <section id="documents" class="card slide-up">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h2 style="margin: 0;">Official Clearances</h2>
                         <button onclick="toggleDocs()" id="toggleDocsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
                     </div>
                     <hr style="margin-top: 15px;">
-                    <p class="section-desc">Required practicum documentation available for review.</p>
+                    <p class="section-desc">Required practicum documentation categorized by pre-OJT, ongoing, and post-OJT phases.</p>
                     
                     <div id="docsWrapper" style="display: none;">
-                        <div class="doc-grid" id="docGridContainer">
-                            <!-- Documents will be injected here by JavaScript -->
-                        </div>
+                        
+                        <h3 class="phase-header header-before">Phase 1: Before OJT</h3>
+                        <div class="doc-grid" id="docGridBefore"></div>
+
+                        <h3 class="phase-header header-during">Phase 2: During OJT</h3>
+                        <div class="doc-grid" id="docGridDuring"></div>
+
+                        <h3 class="phase-header header-after">Phase 3: After OJT</h3>
+                        <div class="doc-grid" id="docGridAfter"></div>
+
                     </div>
                 </section>
 
             </main>
-        </div>
-    </div>
-
-    <!-- FULL SCREEN MODAL OVERLAY -->
-    <div id="docModal">
-        <div style="position: absolute; top: 20px; right: 30px;">
-            <button class="close-modal-btn" onclick="closeModal()">Close ✖</button>
-        </div>
-        <div class="modal-container">
-            <iframe id="modalIframe" src="" style="width: 100%; height: 100%; border: none;"></iframe>
         </div>
     </div>
 
@@ -271,8 +218,8 @@
             { date: "07/07/2026", hours: 5, note: "Completed company orientation and began logging initial order data." }
         ];
 
-        // 2. YOUR LOCAL DOCUMENTS
-        const officialDocuments = [
+        // 2. YOUR LOCAL DOCUMENTS (Categorized by Phase)
+        const docsBefore = [
             { title: "Internship Agreement", desc: "Official agreement for 2014 template", url: "internship_agreement.pdf" },
             { title: "Letter of Endorsement", desc: "University endorsement letter", url: "letter_of_endorsement.pdf" },
             { title: "Letter of Intent", desc: "Student letter of intent", url: "letter_of_intent.pdf" },
@@ -280,23 +227,81 @@
             { title: "PUP Consent Form", desc: "Parent/Guardian consent form", url: "pup_consent.pdf" },
             { title: "Student Waiver", desc: "Official university waiver", url: "student_waiver.pdf" },
             { title: "Medical Certificate", desc: "Official medical clearance for practicum", url: "medical_certificate.pdf" },
-            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" }
+            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" },
+            { title: "Curriculum Vitae", desc: "Student CV", url: "cv.pdf" }
+        ];
+
+        const docsDuring = [
+            { title: "Daily Attendance Report", desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf" },
+            { title: "Weekly Photo Documentation", desc: "Compiled weekly photo report", url: "weekly_photo_docu.pdf" }
+        ];
+
+        const docsAfter = [
+            { title: "Training Supervisor Evaluation", desc: "CPE_Evaluation Instrument for Training Supervisor", url: "supervisor_eval.pdf" },
+            { title: "HTE Performance Evaluation", desc: "CPE_Evaluation Instrument for HTE", url: "hte_eval.pdf" },
+            { title: "OJT Adviser Evaluation", desc: "CPE_OJT Adviser Performance Evaluation", url: "adviser_eval.pdf" },
+            { title: "Student Intern Evaluation", desc: "CPE_Evaluation Instrument for Student Intern", url: "intern_eval.pdf" },
+            { title: "Grading System Form", desc: "CPE_Performance Evaluation Grading System", url: "grading_system.pdf" }
         ];
 
         // 3. YOUR WEEKLY SUMMARIES (Weeks 1 - 11 matching attendance)
-        const weeklySummaries = {
-            "album-week1": "<strong>Week 1 (July 7–10, 2026):</strong> Completed company orientation and began logging initial order data. Inserted new orders into the database, checked basic computer hardware functionality, deployed shipments to delivery drivers, monitored website speed, and tested network reliability after resolving a Wi-Fi issue.",
-            "album-week2": "<strong>Week 2 (July 13–17, 2026):</strong> Inserted a large batch of weekend orders and backtracked delivery statuses. Checked hardware components on faulty computers, logged incoming requests, deployed mid-week shipments, checked website performance, and resolved Wi-Fi connection instability in the main office.",
-            "album-week3": "<strong>Week 3 (July 20–24, 2026):</strong> Inserted weekend batch orders and deployed assigned shipments to delivery drivers. Logged daily orders, performed hardware maintenance checks on office terminals, tested website speed optimization, backtracked missing shipment logs, and checked workstation hardware performance.",
-            "album-week4": "<strong>Week 4 (July 27–30, 2026):</strong> Troubleshot and fixed a Wi-Fi connection drop, backtracked weekend shipments, logged new orders into the system, coordinated with drivers for shipment deployment, monitored website loading speeds during peak traffic, and performed routine hardware checks.",
-            "album-week5": "<strong>Week 5 (August 3–7, 2026):</strong> Fixed localized Wi-Fi connection issues, inserted morning orders, logged incoming orders, deployed finalized shipments, checked website speed metrics, backtracked delayed shipments for the logistics team, and logged updated tracking data.",
-            "album-week6": "<strong>Week 6 (August 10–12, 2026):</strong> Inserted a large batch of weekend orders, checked computer hardware, reviewed website speed metrics, and backtracked missing shipment logs.",
-            "album-week7": "<strong>Week 7 (August 20, 2026):</strong> Performed network troubleshooting to fix Wi-Fi connection issues and logged daily orders.",
-            "album-week8": "<strong>Week 8 (August 25–28, 2026):</strong> Inserted daily orders into the database, deployed shipments to drivers, backtracked delayed shipments from the week, checked website speed, inspected office computer hardware, fixed a minor Wi-Fi issue, and logged new morning orders.",
-            "album-week9": "<strong>Week 9 (September 8, 2026):</strong> Tested network reliability and deployed shipments to delivery drivers.",
-            "album-week10": "<strong>Week 10 (September 14–19, 2026):</strong> Inserted mid-week merchandise orders, checked hardware performance, monitored website loading speeds during peak traffic, wrapped up remaining pending shipments for the logistics team, and completed final hardware diagnostics on office terminals.",
-            "album-week11": "<strong>Week 11 (September 21, 2026):</strong> Turned over all documentation and performance evaluation forms to the training supervisor to conclude the practicum."
-        };
+        const weeklySummaries = [
+            {
+                week: "Week 1",
+                dates: "July 7–10, 2026",
+                summary: "Completed company orientation and began logging initial order data. Inserted new orders into the database, checked basic computer hardware functionality, deployed shipments to delivery drivers, monitored website speed, and tested network reliability after resolving a Wi-Fi issue."
+            },
+            {
+                week: "Week 2",
+                dates: "July 13–17, 2026",
+                summary: "Inserted a large batch of weekend orders and backtracked delivery statuses. Checked hardware components on faulty computers, logged incoming requests, deployed mid-week shipments, checked website performance, and resolved Wi-Fi connection instability in the main office."
+            },
+            {
+                week: "Week 3",
+                dates: "July 20–24, 2026",
+                summary: "Inserted weekend batch orders and deployed assigned shipments to delivery drivers. Logged daily orders, performed hardware maintenance checks on office terminals, tested website speed optimization, backtracked missing shipment logs, and checked workstation hardware performance."
+            },
+            {
+                week: "Week 4",
+                dates: "July 27–30, 2026",
+                summary: "Troubleshot and fixed a Wi-Fi connection drop, backtracked weekend shipments, logged new orders into the system, coordinated with drivers for shipment deployment, monitored website loading speeds during peak traffic, and performed routine hardware checks."
+            },
+            {
+                week: "Week 5",
+                dates: "August 3–7, 2026",
+                summary: "Fixed localized Wi-Fi connection issues, inserted morning orders, logged incoming orders, deployed finalized shipments, checked website speed metrics, backtracked delayed shipments for the logistics team, and logged updated tracking data."
+            },
+            {
+                week: "Week 6",
+                dates: "August 10–12, 2026",
+                summary: "Inserted a large batch of weekend orders, checked computer hardware, reviewed website speed metrics, and backtracked missing shipment logs."
+            },
+            {
+                week: "Week 7",
+                dates: "August 20, 2026",
+                summary: "Performed network troubleshooting to fix Wi-Fi connection issues and logged daily orders."
+            },
+            {
+                week: "Week 8",
+                dates: "August 25–28, 2026",
+                summary: "Inserted daily orders into the database, deployed shipments to drivers, backtracked delayed shipments from the week, checked website speed, inspected office computer hardware, fixed a minor Wi-Fi issue, and logged new morning orders."
+            },
+            {
+                week: "Week 9",
+                dates: "September 8, 2026",
+                summary: "Tested network reliability and deployed shipments to delivery drivers."
+            },
+            {
+                week: "Week 10",
+                dates: "September 14–19, 2026",
+                summary: "Inserted mid-week merchandise orders, checked hardware performance, monitored website loading speeds during peak traffic, wrapped up remaining pending shipments for the logistics team, and completed final hardware diagnostics on office terminals."
+            },
+            {
+                week: "Week 11",
+                dates: "September 21, 2026",
+                summary: "Turned over all documentation and performance evaluation forms to the training supervisor to conclude the practicum."
+            }
+        ];
 
 
         // --- DO NOT EDIT BELOW THIS LINE (Rendering Logic) ---
@@ -308,22 +313,25 @@
             updateTotalHoursCount();
         });
 
-        // Modal Functions for Documents
-        function openModal(url) {
-            document.getElementById('modalIframe').src = url;
-            document.getElementById('docModal').style.display = 'block';
-            document.body.style.overflow = 'hidden'; 
-        }
-
-        function closeModal() {
-            document.getElementById('docModal').style.display = 'none';
-            document.getElementById('modalIframe').src = ''; 
-            document.body.style.overflow = 'auto'; 
-        }
-
         function toggleLogs() {
             const container = document.getElementById('logContainer');
             const btn = document.getElementById('toggleLogsBtn');
+            if (container.style.display === 'none' || container.style.display === '') {
+                container.style.display = 'block';
+                btn.innerHTML = 'Collapse ▲';
+                btn.style.background = '#e2e8f0';
+                btn.style.color = '#334155';
+            } else {
+                container.style.display = 'none';
+                btn.innerHTML = 'Expand ▼';
+                btn.style.background = '#0284c7';
+                btn.style.color = '#ffffff';
+            }
+        }
+
+        function toggleSummaries() {
+            const container = document.getElementById('summaryContainer');
+            const btn = document.getElementById('toggleSummariesBtn');
             if (container.style.display === 'none' || container.style.display === '') {
                 container.style.display = 'block';
                 btn.innerHTML = 'Collapse ▲';
@@ -373,14 +381,37 @@
             });
         }
 
-        function renderDocuments() {
-            const container = document.getElementById('docGridContainer');
+        function renderSummaries() {
+            const container = document.getElementById('summaryContainer');
             container.innerHTML = '';
-            if (officialDocuments.length === 0) {
-                container.innerHTML = '<div class="empty-state">No official documents uploaded yet.</div>';
+            if (weeklySummaries.length === 0) {
+                container.innerHTML = '<div class="empty-state">No weekly summaries recorded yet.</div>';
                 return;
             }
-            officialDocuments.forEach(doc => {
+            weeklySummaries.forEach(item => {
+                container.innerHTML += `
+                    <div class="log-entry">
+                        <div class="log-header">
+                            <span class="log-date">${item.week}</span>
+                            <span class="log-hours">${item.dates}</span>
+                        </div>
+                        <div class="log-note">${item.summary}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // Generic function to render a specific category of documents
+        function renderDocumentCategory(docsArray, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if (docsArray.length === 0) {
+                container.innerHTML = '<div class="empty-state">No documents uploaded for this phase yet.</div>';
+                return;
+            }
+
+            docsArray.forEach(doc => {
                 const safeUrl = encodeURI(doc.url);
                 container.innerHTML += `
                     <div class="doc-item">
@@ -391,10 +422,7 @@
                         <div class="doc-inline-viewer">
                             <iframe src="${safeUrl}" title="${doc.title}" style="width:100%; height:250px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;"></iframe>
                         </div>
-                        <div style="margin-top: 15px; display: flex; gap: 8px; justify-content: center;">
-                            <button onclick="openModal('${safeUrl}')" style="background: #0f172a; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: 0.2s;">
-                                ⛶ View Full Screen
-                            </button>
+                        <div style="margin-top: 15px; display: flex; justify-content: center;">
                             <a href="${safeUrl}" target="_blank" style="color: #0f172a; font-weight: bold; text-decoration: none; font-size: 0.9rem; padding: 8px 12px; border: 1px solid #0f172a; border-radius: 4px; display: inline-block;">
                                 &#8599; New Tab
                             </a>
@@ -404,22 +432,10 @@
             });
         }
 
-        function renderSummaries() {
-            for (const [weekId, description] of Object.entries(weeklySummaries)) {
-                const targetAlbum = document.getElementById(weekId);
-                if (targetAlbum) {
-                    targetAlbum.innerHTML = '';
-                    if (!description || description === "") {
-                        targetAlbum.innerHTML = '<div class="empty-state">No summary provided for this week yet.</div>';
-                    } else {
-                        targetAlbum.innerHTML = `
-                            <div style="padding: 24px; margin-top: 15px; font-size: 1.05rem; line-height: 1.6; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; color: #334155;">
-                                ${description}
-                            </div>
-                        `;
-                    }
-                }
-            }
+        function renderDocuments() {
+            renderDocumentCategory(docsBefore, 'docGridBefore');
+            renderDocumentCategory(docsDuring, 'docGridDuring');
+            renderDocumentCategory(docsAfter, 'docGridAfter');
         }
 
         function updateTotalHoursCount() {
@@ -435,26 +451,6 @@
             if(status) {
                 status.innerText = totalRendered >= TARGET_HOURS ? 'Completed' : 'In Progress';
             }
-        }
-
-        function showAlbum(albumId, buttonComponent) {
-            const albums = document.querySelectorAll('.album-grid');
-            albums.forEach(album => album.classList.remove('active-album'));
-            const buttons = document.querySelectorAll('.week-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            document.getElementById(albumId).classList.add('active-album');
-            buttonComponent.classList.add('active');
-        }
-
-        function navigateAlbum(direction) {
-            const buttons = Array.from(document.querySelectorAll('.week-btn'));
-            const currentIndex = buttons.findIndex(btn => btn.classList.contains('active'));
-            let newIndex = direction === 'prev' 
-                ? (currentIndex > 0 ? currentIndex - 1 : buttons.length - 1)
-                : (currentIndex < buttons.length - 1 ? currentIndex + 1 : 0);
-            const targetButton = buttons[newIndex];
-            const targetAlbumId = targetButton.getAttribute('data-target');
-            showAlbum(targetAlbumId, targetButton);
         }
     </script>
 </body>
