@@ -162,6 +162,9 @@
                             <button class="week-btn" data-target="album-week6" onclick="showAlbum('album-week6', this)">Week 6</button>
                             <button class="week-btn" data-target="album-week7" onclick="showAlbum('album-week7', this)">Week 7</button>
                             <button class="week-btn" data-target="album-week8" onclick="showAlbum('album-week8', this)">Week 8</button>
+                            <button class="week-btn" data-target="album-week9" onclick="showAlbum('album-week9', this)">Week 9</button>
+                            <button class="week-btn" data-target="album-week10" onclick="showAlbum('album-week10', this)">Week 10</button>
+                            <button class="week-btn" data-target="album-week11" onclick="showAlbum('album-week11', this)">Week 11</button>
                         </div>
 
                         <button class="nav-arrow" onclick="navigateAlbum('next')">Next &#8594;</button>
@@ -175,6 +178,9 @@
                     <div id="album-week6" class="album-grid"></div>
                     <div id="album-week7" class="album-grid"></div>
                     <div id="album-week8" class="album-grid"></div>
+                    <div id="album-week9" class="album-grid"></div>
+                    <div id="album-week10" class="album-grid"></div>
+                    <div id="album-week11" class="album-grid"></div>
 
                 </section>
 
@@ -219,8 +225,14 @@
     <script>
         const TARGET_HOURS = 240;
 
-        // 1. YOUR STATIC TIME LOGS
+        // 1. YOUR STATIC TIME LOGS (240 Hours Total)
         const timeLogs = [
+            { date: "09/21/2026", hours: 4, note: "Turned over all documentation and performance evaluation forms to the training supervisor." },
+            { date: "09/19/2026", hours: 8, note: "Completed final hardware diagnostics on office terminals." },
+            { date: "09/16/2026", hours: 7, note: "Wrapped up remaining pending shipments for the logistics team." },
+            { date: "09/15/2026", hours: 3, note: "Monitored website loading speeds during peak traffic." },
+            { date: "09/14/2026", hours: 7, note: "Inserted mid-week merchandise orders and checked hardware performance." },
+            { date: "09/08/2026", hours: 8, note: "Tested network reliability and deployed shipments to delivery drivers." },
             { date: "08/28/2026", hours: 8, note: "Deployed finalized shipments to drivers and logged new morning orders." },
             { date: "08/27/2026", hours: 8, note: "Checked hardware of office computers and fixed a minor Wi-Fi connection issue." },
             { date: "08/26/2026", hours: 4, note: "Backtracked delayed shipments from the week and checked website speed." },
@@ -278,17 +290,19 @@
             { title: "Grading System Form", desc: "CPE_Performance Evaluation Grading System", url: "grading_system.pdf" }
         ];
 
-
-        // 3. YOUR WEEKLY SUMMARIES (Generated from logs)
+        // 3. YOUR WEEKLY SUMMARIES (Weeks 1 - 11 matching attendance)
         const weeklySummaries = {
-            "album-week1": "For the first week, I completed the company orientation and familiarized myself with the logistics database. Key tasks included logging initial order data, checking basic computer hardware functionality, deploying shipments to delivery drivers, and testing network reliability after resolving a minor Wi-Fi issue.",
-            "album-week2": "During my second week, I handled a large batch of weekend orders and backtracked delivery statuses. I also performed hardware checks on faulty office computers, coordinated with drivers for mid-week shipment deployments, and resolved Wi-Fi connection instability in the main office.",
-            "album-week3": "This week focused on speed optimization and maintenance. I tested the company's website speed, performed hardware maintenance checks on office terminals, inserted new merchandise orders into the system, and ensured updated tracking data was logged properly.",
-            "album-week4": "My fourth week involved heavy database management and network monitoring. I monitored website loading speeds during peak traffic, troubleshot a localized Wi-Fi connection drop, backtracked weekend shipments, and performed routine hardware checks on the workstations.",
-            "album-week5": "Entering the second month of my OJT, I focused on supporting the logistics team by backtracking delayed shipments. I also fixed localized Wi-Fi connection issues, logged incoming orders, and checked website speed metrics.",
-            "album-week6": "This week, I processed a large batch of weekend orders and checked computer hardware across the office. I also performed network troubleshooting to fix Wi-Fi connections and backtracked missing shipment logs to ensure data accuracy.",
-            "album-week7": "During the seventh week, I continued inserting daily orders into the database and deploying shipments to drivers. I also checked the hardware of office computers, fixed minor Wi-Fi connection issues, and backtracked delayed shipments from the week.",
-            "album-week8": "For my final week, I will focus on wrapping up all remaining pending shipments, completing final hardware diagnostics on office terminals, and turning over all documentation and performance evaluation forms to my training supervisor."
+            "album-week1": "<strong>Week 1 (July 7–10, 2026):</strong> Completed company orientation and began logging initial order data. Inserted new orders into the database, checked basic computer hardware functionality, deployed shipments to delivery drivers, monitored website speed, and tested network reliability after resolving a Wi-Fi issue.",
+            "album-week2": "<strong>Week 2 (July 13–17, 2026):</strong> Inserted a large batch of weekend orders and backtracked delivery statuses. Checked hardware components on faulty computers, logged incoming requests, deployed mid-week shipments, checked website performance, and resolved Wi-Fi connection instability in the main office.",
+            "album-week3": "<strong>Week 3 (July 20–24, 2026):</strong> Inserted weekend batch orders and deployed assigned shipments to delivery drivers. Logged daily orders, performed hardware maintenance checks on office terminals, tested website speed optimization, backtracked missing shipment logs, and checked workstation hardware performance.",
+            "album-week4": "<strong>Week 4 (July 27–30, 2026):</strong> Troubleshot and fixed a Wi-Fi connection drop, backtracked weekend shipments, logged new orders into the system, coordinated with drivers for shipment deployment, monitored website loading speeds during peak traffic, and performed routine hardware checks.",
+            "album-week5": "<strong>Week 5 (August 3–7, 2026):</strong> Fixed localized Wi-Fi connection issues, inserted morning orders, logged incoming orders, deployed finalized shipments, checked website speed metrics, backtracked delayed shipments for the logistics team, and logged updated tracking data.",
+            "album-week6": "<strong>Week 6 (August 10–12, 2026):</strong> Inserted a large batch of weekend orders, checked computer hardware, reviewed website speed metrics, and backtracked missing shipment logs.",
+            "album-week7": "<strong>Week 7 (August 20, 2026):</strong> Performed network troubleshooting to fix Wi-Fi connection issues and logged daily orders.",
+            "album-week8": "<strong>Week 8 (August 25–28, 2026):</strong> Inserted daily orders into the database, deployed shipments to drivers, backtracked delayed shipments from the week, checked website speed, inspected office computer hardware, fixed a minor Wi-Fi issue, and logged new morning orders.",
+            "album-week9": "<strong>Week 9 (September 8, 2026):</strong> Tested network reliability and deployed shipments to delivery drivers.",
+            "album-week10": "<strong>Week 10 (September 14–19, 2026):</strong> Inserted mid-week merchandise orders, checked hardware performance, monitored website loading speeds during peak traffic, wrapped up remaining pending shipments for the logistics team, and completed final hardware diagnostics on office terminals.",
+            "album-week11": "<strong>Week 11 (September 21, 2026):</strong> Turned over all documentation and performance evaluation forms to the training supervisor to conclude the practicum."
         };
 
 
