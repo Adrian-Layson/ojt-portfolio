@@ -241,6 +241,20 @@
                         <h3 class="phase-header header-during">Phase 2: During OJT</h3>
                         <div class="doc-grid" id="docGridDuring"></div>
 
+                        <h4 style="margin: 24px 0 10px;">Weekly Reports</h4>
+                        <div id="weeklyReportPicker" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                        <iframe id="weeklyReportViewer" class="doc-frame" style="height: 500px; margin-top: 12px;" title="Weekly Report" loading="lazy"></iframe>
+                        <div class="doc-actions">
+                            <a id="weeklyReportLink" class="doc-link" target="_blank" rel="noopener">&#8599; Open in new tab</a>
+                        </div>
+
+                        <h4 style="margin: 24px 0 10px;">Weekly Photo Documentation</h4>
+                        <div id="weeklyPhotoPicker" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                        <iframe id="weeklyPhotoViewer" class="doc-frame" style="height: 500px; margin-top: 12px;" title="Weekly Photo Report" loading="lazy"></iframe>
+                        <div class="doc-actions">
+                            <a id="weeklyPhotoLink" class="doc-link" target="_blank" rel="noopener">&#8599; Open in new tab</a>
+                        </div>
+
                         <h3 class="phase-header header-after">Phase 3: After OJT</h3>
                         <div class="doc-grid" id="docGridAfter"></div>
 
@@ -312,9 +326,9 @@
             { title: "Curriculum Vitae",         desc: "Student CV",                                     url: "cv.pdf", pending: true }
         ];
 
+        // Weekly reports and weekly photo reports have their own week-by-week viewers (see buildWeekPicker below).
         const docsDuring = [
-            { title: "Daily Attendance Report",    desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf",   pending: true },
-            { title: "Weekly Photo Documentation", desc: "Compiled weekly photo report",       url: "weekly_photo_docu.pdf", pending: true }
+            { title: "Daily Attendance Report", desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf" }
         ];
 
         const docsAfter = [
@@ -392,7 +406,35 @@
             renderSummaries();
             renderDocuments();
             updateTotalHoursCount();
+            buildWeekPicker('weekly_report_week', 'weeklyReportPicker', 'weeklyReportViewer', 'weeklyReportLink');
+            buildWeekPicker('weekly_photo_week',  'weeklyPhotoPicker',  'weeklyPhotoViewer',  'weeklyPhotoLink');
         });
+
+        // Builds Week 1..N buttons that switch one PDF viewer between files like weekly_report_week1.pdf
+        function buildWeekPicker(prefix, pickerId, viewerId, linkId, weeks = 11) {
+            const picker = document.getElementById(pickerId);
+            const viewer = document.getElementById(viewerId);
+            const link = document.getElementById(linkId);
+
+            function show(n) {
+                const url = encodeURI(`${DOCS_PATH}${prefix}${n}.pdf`);
+                viewer.src = url;
+                link.href = url;
+                picker.querySelectorAll('button').forEach(b =>
+                    b.classList.toggle('is-open', Number(b.dataset.week) === n));
+            }
+
+            for (let n = 1; n <= weeks; n++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'toggle-btn';
+                btn.dataset.week = n;
+                btn.textContent = `Week ${n}`;
+                btn.addEventListener('click', () => show(n));
+                picker.appendChild(btn);
+            }
+            show(1);
+        }
 
         // One toggle for every foldable section
         function toggleSection(containerId, btnId) {
