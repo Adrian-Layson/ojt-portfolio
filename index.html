@@ -39,18 +39,32 @@
             transition: 0.2s;
         }
         .close-modal-btn:hover { background: #dc2626; }
-        
-        /* Section Headers for Documents */
-        .phase-header {
-            margin-top: 30px;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            font-size: 1.25rem;
-            color: #1e293b;
+
+        /* Prevent Week 1-11 selector from pushing Next button out of bounds */
+        .album-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        .header-before { border-bottom: 3px solid #3b82f6; }
-        .header-during { border-bottom: 3px solid #eab308; }
-        .header-after { border-bottom: 3px solid #22c55e; }
+        .week-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 0;
+        }
+        .week-selector .week-btn {
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .nav-arrow {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
@@ -184,26 +198,19 @@
 
                 </section>
 
-                <!-- OFFICIAL DOCUMENTS (Foldable & Categorized) -->
+                <!-- OFFICIAL DOCUMENTS (Foldable) -->
                 <section id="documents" class="card slide-up">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h2 style="margin: 0;">Official Clearances</h2>
                         <button onclick="toggleDocs()" id="toggleDocsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
                     </div>
                     <hr style="margin-top: 15px;">
-                    <p class="section-desc">Required practicum documentation categorized by pre-OJT, ongoing, and post-OJT phases.</p>
+                    <p class="section-desc">Required practicum documentation available for review.</p>
                     
                     <div id="docsWrapper" style="display: none;">
-                        
-                        <h3 class="phase-header header-before">Phase 1: Before OJT</h3>
-                        <div class="doc-grid" id="docGridBefore"></div>
-
-                        <h3 class="phase-header header-during">Phase 2: During OJT</h3>
-                        <div class="doc-grid" id="docGridDuring"></div>
-
-                        <h3 class="phase-header header-after">Phase 3: After OJT</h3>
-                        <div class="doc-grid" id="docGridAfter"></div>
-
+                        <div class="doc-grid" id="docGridContainer">
+                            <!-- Documents will be injected here by JavaScript -->
+                        </div>
                     </div>
                 </section>
 
@@ -264,8 +271,8 @@
             { date: "07/07/2026", hours: 5, note: "Completed company orientation and began logging initial order data." }
         ];
 
-        // 2. YOUR LOCAL DOCUMENTS (Categorized by Phase)
-        const docsBefore = [
+        // 2. YOUR LOCAL DOCUMENTS
+        const officialDocuments = [
             { title: "Internship Agreement", desc: "Official agreement for 2014 template", url: "internship_agreement.pdf" },
             { title: "Letter of Endorsement", desc: "University endorsement letter", url: "letter_of_endorsement.pdf" },
             { title: "Letter of Intent", desc: "Student letter of intent", url: "letter_of_intent.pdf" },
@@ -273,21 +280,7 @@
             { title: "PUP Consent Form", desc: "Parent/Guardian consent form", url: "pup_consent.pdf" },
             { title: "Student Waiver", desc: "Official university waiver", url: "student_waiver.pdf" },
             { title: "Medical Certificate", desc: "Official medical clearance for practicum", url: "medical_certificate.pdf" },
-            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" },
-            { title: "Curriculum Vitae", desc: "Student CV", url: "cv.pdf" }
-        ];
-
-        const docsDuring = [
-            { title: "Daily Attendance Report", desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf" },
-            { title: "Weekly Photo Documentation", desc: "Compiled weekly photo report", url: "weekly_photo_docu.pdf" }
-        ];
-
-        const docsAfter = [
-            { title: "Training Supervisor Evaluation", desc: "CPE_Evaluation Instrument for Training Supervisor", url: "supervisor_eval.pdf" },
-            { title: "HTE Performance Evaluation", desc: "CPE_Evaluation Instrument for HTE", url: "hte_eval.pdf" },
-            { title: "OJT Adviser Evaluation", desc: "CPE_OJT Adviser Performance Evaluation", url: "adviser_eval.pdf" },
-            { title: "Student Intern Evaluation", desc: "CPE_Evaluation Instrument for Student Intern", url: "intern_eval.pdf" },
-            { title: "Grading System Form", desc: "CPE_Performance Evaluation Grading System", url: "grading_system.pdf" }
+            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" }
         ];
 
         // 3. YOUR WEEKLY SUMMARIES (Weeks 1 - 11 matching attendance)
@@ -380,17 +373,14 @@
             });
         }
 
-        // Generic function to render a specific category of documents
-        function renderDocumentCategory(docsArray, containerId) {
-            const container = document.getElementById(containerId);
+        function renderDocuments() {
+            const container = document.getElementById('docGridContainer');
             container.innerHTML = '';
-            
-            if (docsArray.length === 0) {
-                container.innerHTML = '<div class="empty-state">No documents uploaded for this phase yet.</div>';
+            if (officialDocuments.length === 0) {
+                container.innerHTML = '<div class="empty-state">No official documents uploaded yet.</div>';
                 return;
             }
-
-            docsArray.forEach(doc => {
+            officialDocuments.forEach(doc => {
                 const safeUrl = encodeURI(doc.url);
                 container.innerHTML += `
                     <div class="doc-item">
@@ -412,12 +402,6 @@
                     </div>
                 `;
             });
-        }
-
-        function renderDocuments() {
-            renderDocumentCategory(docsBefore, 'docGridBefore');
-            renderDocumentCategory(docsDuring, 'docGridDuring');
-            renderDocumentCategory(docsAfter, 'docGridAfter');
         }
 
         function renderSummaries() {
