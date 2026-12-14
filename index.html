@@ -6,7 +6,7 @@
     <title>OJT Documentation Portfolio | Adrian C. Layson</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Section Headers for Documents */
+        /* Phase headers for the document sections */
         .phase-header {
             margin-top: 30px;
             margin-bottom: 15px;
@@ -16,9 +16,36 @@
         }
         .header-before { border-bottom: 3px solid #3b82f6; }
         .header-during { border-bottom: 3px solid #eab308; }
-        .header-after { border-bottom: 3px solid #22c55e; }
+        .header-after  { border-bottom: 3px solid #22c55e; }
 
-        /* Scrollable Containers for Time Logs & Weekly Summaries */
+        /* Section header row (title + toggle button) */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-head h2 { margin: 0; }
+        .section-divider { margin-top: 15px; }
+
+        /* Expand / Collapse button */
+        .toggle-btn {
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+        .toggle-btn:hover { background: #0369a1; }
+        .toggle-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+        .toggle-btn.is-open { background: #e2e8f0; color: #334155; }
+        .toggle-btn.is-open:hover { background: #cbd5e1; }
+
+        /* Scrollable containers for time logs and weekly summaries */
         .scrollable-feed {
             max-height: 420px;
             overflow-y: auto;
@@ -27,30 +54,73 @@
             scrollbar-width: thin;
             scrollbar-color: #94a3b8 #f1f5f9;
         }
-        .scrollable-feed::-webkit-scrollbar {
-            width: 8px;
+        .scrollable-feed::-webkit-scrollbar { width: 8px; }
+        .scrollable-feed::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .scrollable-feed::-webkit-scrollbar-thumb { background-color: #94a3b8; border-radius: 4px; }
+        .scrollable-feed::-webkit-scrollbar-thumb:hover { background-color: #64748b; }
+
+        /* Document cards */
+        .doc-frame {
+            width: 100%;
+            height: 250px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
         }
-        .scrollable-feed::-webkit-scrollbar-track {
-            background: #f1f5f9;
+        .doc-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .doc-link {
+            color: #0f172a;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            border: 1px solid #0f172a;
             border-radius: 4px;
+            display: inline-block;
         }
-        .scrollable-feed::-webkit-scrollbar-thumb {
-            background-color: #94a3b8;
-            border-radius: 4px;
+        .doc-link:hover { background: #0f172a; color: #ffffff; }
+        .doc-link:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+        /* Placeholder for documents that are not uploaded yet */
+        .doc-pending {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 0.95rem;
         }
-        .scrollable-feed::-webkit-scrollbar-thumb:hover {
-            background-color: #64748b;
+
+        /* On phones, make the "Open in new tab" link the main action */
+        @media (max-width: 640px) {
+            .doc-frame { height: 180px; }
+            .doc-link {
+                width: 100%;
+                text-align: center;
+                padding: 12px;
+                font-size: 1rem;
+            }
+            .section-head { flex-wrap: wrap; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Professional Cover Page -->
+    <!-- Cover page -->
     <header class="cover-page">
         <div class="cover-content fade-in">
             <div class="cover-badge">Practicum Documentation Portfolio</div>
             <div class="header-name-wrapper">
-                <div class="profile-icon">AL</div>
+                <div class="profile-icon" role="img" aria-label="Initials AL">AL</div>
                 <h1>Adrian C. Layson</h1>
             </div>
             <p class="cover-subtitle">Bachelor of Science in Computer Engineering</p>
@@ -60,13 +130,13 @@
         </div>
     </header>
 
-    <!-- Main Dashboard Layout -->
+    <!-- Main dashboard layout -->
     <div class="main-layout">
-        
-        <!-- Corporate Sidebar Navigation -->
-        <nav class="sidebar">
+
+        <!-- Sidebar navigation -->
+        <nav class="sidebar" aria-label="Portfolio sections">
             <div class="profile-title">
-                <div class="sidebar-avatar">AL</div>
+                <div class="sidebar-avatar" role="img" aria-label="Initials AL">AL</div>
                 <h3>Adrian C. Layson</h3>
                 <p>Computer Engineering OJT</p>
             </div>
@@ -101,10 +171,10 @@
             </div>
         </nav>
 
-        <!-- Main Centered Content Area -->
+        <!-- Main content -->
         <div class="content-wrapper">
             <main class="content">
-                
+
                 <!-- DASHBOARD OVERVIEW -->
                 <section id="dashboard" class="card slide-up">
                     <h2>Dashboard Overview</h2>
@@ -120,45 +190,51 @@
                     </div>
                 </section>
 
-                <!-- TIME TRACKING LOGS (Foldable & Scrollable) -->
+                <!-- TIME TRACKING LOGS -->
                 <section id="time-tracking" class="card slide-up">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin: 0;">Time Tracking Logs</h2>
-                        <button onclick="toggleLogs()" id="toggleLogsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
+                    <div class="section-head">
+                        <h2>Time Tracking Logs</h2>
+                        <button type="button" class="toggle-btn" id="toggleLogsBtn"
+                                aria-expanded="false" aria-controls="logContainer"
+                                onclick="toggleSection('logContainer', 'toggleLogsBtn')">Expand ▼</button>
                     </div>
-                    <hr style="margin-top: 15px;">
+                    <hr class="section-divider">
                     <p class="section-desc">Chronological record of hours rendered and specific daily deliverables.</p>
-                    
+
                     <div id="logContainer" class="log-container scrollable-feed" style="display: none;">
-                        <!-- Logs will be injected here by JavaScript -->
+                        <!-- Logs are injected here by JavaScript -->
                     </div>
                 </section>
 
-                <!-- WEEKLY PROGRESS SUMMARIES (Foldable & Scrollable) -->
+                <!-- WEEKLY PROGRESS SUMMARIES -->
                 <section id="weekly-reports" class="card slide-up">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin: 0;">Weekly Progress Summaries</h2>
-                        <button onclick="toggleSummaries()" id="toggleSummariesBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
+                    <div class="section-head">
+                        <h2>Weekly Progress Summaries</h2>
+                        <button type="button" class="toggle-btn" id="toggleSummariesBtn"
+                                aria-expanded="false" aria-controls="summaryContainer"
+                                onclick="toggleSection('summaryContainer', 'toggleSummariesBtn')">Expand ▼</button>
                     </div>
-                    <hr style="margin-top: 15px;">
+                    <hr class="section-divider">
                     <p class="section-desc">Descriptive summaries of tasks and milestones achieved during each week of the practicum.</p>
-                    
+
                     <div id="summaryContainer" class="log-container scrollable-feed" style="display: none;">
-                        <!-- Weekly summaries will be injected here by JavaScript -->
+                        <!-- Weekly summaries are injected here by JavaScript -->
                     </div>
                 </section>
 
-                <!-- OFFICIAL DOCUMENTS (Foldable & Categorized) -->
+                <!-- OFFICIAL DOCUMENTS -->
                 <section id="documents" class="card slide-up">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin: 0;">Official Clearances</h2>
-                        <button onclick="toggleDocs()" id="toggleDocsBtn" style="background: #0284c7; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: #ffffff; transition: 0.2s;">Expand ▼</button>
+                    <div class="section-head">
+                        <h2>Official Clearances</h2>
+                        <button type="button" class="toggle-btn" id="toggleDocsBtn"
+                                aria-expanded="false" aria-controls="docsWrapper"
+                                onclick="toggleSection('docsWrapper', 'toggleDocsBtn')">Expand ▼</button>
                     </div>
-                    <hr style="margin-top: 15px;">
+                    <hr class="section-divider">
                     <p class="section-desc">Required practicum documentation categorized by pre-OJT, ongoing, and post-OJT phases.</p>
-                    
+
                     <div id="docsWrapper" style="display: none;">
-                        
+
                         <h3 class="phase-header header-before">Phase 1: Before OJT</h3>
                         <div class="doc-grid" id="docGridBefore"></div>
 
@@ -179,7 +255,10 @@
     <script>
         const TARGET_HOURS = 240;
 
-        // 1. YOUR STATIC TIME LOGS (240 Hours Total)
+        // Folder that holds all your PDFs (relative to index.html)
+        const DOCS_PATH = "documents/";
+
+        // 1. TIME LOGS (240 hours total, newest first)
         const timeLogs = [
             { date: "09/21/2026", hours: 4, note: "Turned over all documentation and performance evaluation forms to the training supervisor." },
             { date: "09/19/2026", hours: 8, note: "Completed final hardware diagnostics on office terminals." },
@@ -218,33 +297,35 @@
             { date: "07/07/2026", hours: 5, note: "Completed company orientation and began logging initial order data." }
         ];
 
-        // 2. YOUR LOCAL DOCUMENTS (Categorized by Phase)
+        // 2. DOCUMENTS (grouped by phase)
+        // `url` is the file name inside the documents/ folder.
+        // Add `pending: true` for files you haven't uploaded yet, and delete that flag once the PDF is in the folder.
         const docsBefore = [
-            { title: "Internship Agreement", desc: "Official agreement for 2014 template", url: "internship_agreement.pdf" },
-            { title: "Letter of Endorsement", desc: "University endorsement letter", url: "letter_of_endorsement.pdf" },
-            { title: "Letter of Intent", desc: "Student letter of intent", url: "letter_of_intent.pdf" },
-            { title: "Memorandum of Agreement", desc: "Signed MOA between company and university", url: "moa.pdf" },
-            { title: "PUP Consent Form", desc: "Parent/Guardian consent form", url: "pup_consent.pdf" },
-            { title: "Student Waiver", desc: "Official university waiver", url: "student_waiver.pdf" },
-            { title: "Medical Certificate", desc: "Official medical clearance for practicum", url: "medical_certificate.pdf" },
-            { title: "Insurance Policy", desc: "Student insurance coverage", url: "insurance.pdf" },
-            { title: "Curriculum Vitae", desc: "Student CV", url: "cv.pdf" }
+            { title: "Internship Agreement",     desc: "Official internship agreement (2014 template)",  url: "internship_agreement.pdf" },
+            { title: "Letter of Endorsement",    desc: "University endorsement letter",                  url: "letter_of_endorsement.pdf" },
+            { title: "Letter of Intent",         desc: "Student letter of intent",                       url: "letter_of_intent.pdf" },
+            { title: "Memorandum of Agreement",  desc: "Signed MOA between company and university",     url: "moa.pdf" },
+            { title: "PUP Consent Form",         desc: "Parent/Guardian consent form",                   url: "pup_consent.pdf" },
+            { title: "Student Waiver",           desc: "Official university waiver",                     url: "student_waiver.pdf" },
+            { title: "Medical Certificate",      desc: "Official medical clearance for practicum",       url: "medical_certificate.pdf" },
+            { title: "Insurance Policy",         desc: "Student insurance coverage",                     url: "insurance.pdf" },
+            { title: "Curriculum Vitae",         desc: "Student CV",                                     url: "cv.pdf", pending: true }
         ];
 
         const docsDuring = [
-            { title: "Daily Attendance Report", desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf" },
-            { title: "Weekly Photo Documentation", desc: "Compiled weekly photo report", url: "weekly_photo_docu.pdf" }
+            { title: "Daily Attendance Report",    desc: "Signed CPE_Daily Attendance Report", url: "daily_attendance.pdf",   pending: true },
+            { title: "Weekly Photo Documentation", desc: "Compiled weekly photo report",       url: "weekly_photo_docu.pdf", pending: true }
         ];
 
         const docsAfter = [
-            { title: "Training Supervisor Evaluation", desc: "CPE_Evaluation Instrument for Training Supervisor", url: "supervisor_eval.pdf" },
-            { title: "HTE Performance Evaluation", desc: "CPE_Evaluation Instrument for HTE", url: "hte_eval.pdf" },
-            { title: "OJT Adviser Evaluation", desc: "CPE_OJT Adviser Performance Evaluation", url: "adviser_eval.pdf" },
-            { title: "Student Intern Evaluation", desc: "CPE_Evaluation Instrument for Student Intern", url: "intern_eval.pdf" },
-            { title: "Grading System Form", desc: "CPE_Performance Evaluation Grading System", url: "grading_system.pdf" }
+            { title: "Training Supervisor Evaluation", desc: "CPE_Evaluation Instrument for Training Supervisor", url: "supervisor_eval.pdf", pending: true },
+            { title: "HTE Performance Evaluation",     desc: "CPE_Evaluation Instrument for HTE",                  url: "hte_eval.pdf",        pending: true },
+            { title: "OJT Adviser Evaluation",         desc: "CPE_OJT Adviser Performance Evaluation",             url: "adviser_eval.pdf",    pending: true },
+            { title: "Student Intern Evaluation",      desc: "CPE_Evaluation Instrument for Student Intern",       url: "intern_eval.pdf",     pending: true },
+            { title: "Grading System Form",            desc: "CPE_Performance Evaluation Grading System",          url: "grading_system.pdf",  pending: true }
         ];
 
-        // 3. YOUR WEEKLY SUMMARIES (Weeks 1 - 11 matching attendance)
+        // 3. WEEKLY SUMMARIES (Weeks 1-11, matching the time logs)
         const weeklySummaries = [
             {
                 week: "Week 1",
@@ -304,132 +385,99 @@
         ];
 
 
-        // --- DO NOT EDIT BELOW THIS LINE (Rendering Logic) ---
+        // --- DO NOT EDIT BELOW THIS LINE (rendering logic) ---
 
         document.addEventListener('DOMContentLoaded', () => {
             renderLogs();
-            renderDocuments();
             renderSummaries();
+            renderDocuments();
             updateTotalHoursCount();
         });
 
-        function toggleLogs() {
-            const container = document.getElementById('logContainer');
-            const btn = document.getElementById('toggleLogsBtn');
-            if (container.style.display === 'none' || container.style.display === '') {
-                container.style.display = 'block';
-                btn.innerHTML = 'Collapse ▲';
-                btn.style.background = '#e2e8f0';
-                btn.style.color = '#334155';
-            } else {
-                container.style.display = 'none';
-                btn.innerHTML = 'Expand ▼';
-                btn.style.background = '#0284c7';
-                btn.style.color = '#ffffff';
-            }
+        // One toggle for every foldable section
+        function toggleSection(containerId, btnId) {
+            const el = document.getElementById(containerId);
+            const btn = document.getElementById(btnId);
+            const isOpen = el.style.display === 'block';
+
+            el.style.display = isOpen ? 'none' : 'block';
+            btn.textContent = isOpen ? 'Expand ▼' : 'Collapse ▲';
+            btn.classList.toggle('is-open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
         }
 
-        function toggleSummaries() {
-            const container = document.getElementById('summaryContainer');
-            const btn = document.getElementById('toggleSummariesBtn');
-            if (container.style.display === 'none' || container.style.display === '') {
-                container.style.display = 'block';
-                btn.innerHTML = 'Collapse ▲';
-                btn.style.background = '#e2e8f0';
-                btn.style.color = '#334155';
-            } else {
-                container.style.display = 'none';
-                btn.innerHTML = 'Expand ▼';
-                btn.style.background = '#0284c7';
-                btn.style.color = '#ffffff';
-            }
-        }
-
-        function toggleDocs() {
-            const wrapper = document.getElementById('docsWrapper');
-            const btn = document.getElementById('toggleDocsBtn');
-            if (wrapper.style.display === 'none' || wrapper.style.display === '') {
-                wrapper.style.display = 'block';
-                btn.innerHTML = 'Collapse ▲';
-                btn.style.background = '#e2e8f0';
-                btn.style.color = '#334155';
-            } else {
-                wrapper.style.display = 'none';
-                btn.innerHTML = 'Expand ▼';
-                btn.style.background = '#0284c7';
-                btn.style.color = '#ffffff';
-            }
+        // Shared by the time logs and the weekly summaries
+        function entryHTML(title, meta, body) {
+            return `
+                <div class="log-entry">
+                    <div class="log-header">
+                        <span class="log-date">${title}</span>
+                        <span class="log-hours">${meta}</span>
+                    </div>
+                    <div class="log-note">${body}</div>
+                </div>`;
         }
 
         function renderLogs() {
             const container = document.getElementById('logContainer');
-            container.innerHTML = '';
             if (timeLogs.length === 0) {
                 container.innerHTML = '<div class="empty-state">No time logs recorded yet.</div>';
                 return;
             }
-            timeLogs.forEach(log => {
-                container.innerHTML += `
-                    <div class="log-entry">
-                        <div class="log-header">
-                            <span class="log-date">${log.date}</span>
-                            <span class="log-hours">${log.hours} Hours</span>
-                        </div>
-                        <div class="log-note">${log.note}</div>
-                    </div>
-                `;
-            });
+            container.innerHTML = timeLogs
+                .map(log => entryHTML(log.date, `${log.hours} Hours`, log.note))
+                .join('');
         }
 
         function renderSummaries() {
             const container = document.getElementById('summaryContainer');
-            container.innerHTML = '';
             if (weeklySummaries.length === 0) {
                 container.innerHTML = '<div class="empty-state">No weekly summaries recorded yet.</div>';
                 return;
             }
-            weeklySummaries.forEach(item => {
-                container.innerHTML += `
-                    <div class="log-entry">
-                        <div class="log-header">
-                            <span class="log-date">${item.week}</span>
-                            <span class="log-hours">${item.dates}</span>
-                        </div>
-                        <div class="log-note">${item.summary}</div>
-                    </div>
-                `;
-            });
+            container.innerHTML = weeklySummaries
+                .map(item => entryHTML(item.week, item.dates, item.summary))
+                .join('');
         }
 
-        // Generic function to render a specific category of documents
+        function docCardHTML(doc) {
+            const header = `
+                <div class="doc-info" style="margin-bottom: 12px;">
+                    <h4>${doc.title}</h4>
+                    <p>${doc.desc}</p>
+                </div>`;
+
+            // Not uploaded yet: show a clear placeholder instead of a broken-file icon
+            if (doc.pending) {
+                return `
+                    <div class="doc-item">
+                        ${header}
+                        <div class="doc-pending">Document to be uploaded</div>
+                    </div>`;
+            }
+
+            const safeUrl = encodeURI(DOCS_PATH + doc.url);
+            return `
+                <div class="doc-item">
+                    ${header}
+                    <div class="doc-inline-viewer">
+                        <iframe class="doc-frame" src="${safeUrl}" title="${doc.title}" loading="lazy">
+                            Your browser can't preview this PDF. Use the "Open in new tab" button below.
+                        </iframe>
+                    </div>
+                    <div class="doc-actions">
+                        <a class="doc-link" href="${safeUrl}" target="_blank" rel="noopener">&#8599; Open in new tab</a>
+                    </div>
+                </div>`;
+        }
+
         function renderDocumentCategory(docsArray, containerId) {
             const container = document.getElementById(containerId);
-            container.innerHTML = '';
-            
             if (docsArray.length === 0) {
                 container.innerHTML = '<div class="empty-state">No documents uploaded for this phase yet.</div>';
                 return;
             }
-
-            docsArray.forEach(doc => {
-                const safeUrl = encodeURI(doc.url);
-                container.innerHTML += `
-                    <div class="doc-item">
-                        <div class="doc-info" style="margin-bottom: 12px;">
-                            <h4>${doc.title}</h4>
-                            <p>${doc.desc}</p>
-                        </div>
-                        <div class="doc-inline-viewer">
-                            <iframe src="${safeUrl}" title="${doc.title}" style="width:100%; height:250px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;"></iframe>
-                        </div>
-                        <div style="margin-top: 15px; display: flex; justify-content: center;">
-                            <a href="${safeUrl}" target="_blank" style="color: #0f172a; font-weight: bold; text-decoration: none; font-size: 0.9rem; padding: 8px 12px; border: 1px solid #0f172a; border-radius: 4px; display: inline-block;">
-                                &#8599; New Tab
-                            </a>
-                        </div>
-                    </div>
-                `;
-            });
+            container.innerHTML = docsArray.map(docCardHTML).join('');
         }
 
         function renderDocuments() {
@@ -439,18 +487,18 @@
         }
 
         function updateTotalHoursCount() {
-            const totalRendered = timeLogs.reduce((acc, curr) => acc + parseFloat(curr.hours || 0), 0);
-            const coverDisplay = document.getElementById('coverHoursDisplay');
-            if(coverDisplay) coverDisplay.innerText = `${totalRendered} / ${TARGET_HOURS}`;
+            const totalRendered = timeLogs.reduce((sum, log) => sum + Number(log.hours || 0), 0);
             const percentage = Math.min(Math.round((totalRendered / TARGET_HOURS) * 100), 100);
+
+            const coverDisplay = document.getElementById('coverHoursDisplay');
             const bar = document.getElementById('sidebarProgressBar');
             const text = document.getElementById('sidebarHoursText');
             const status = document.getElementById('sidebarStatusText');
-            if(bar) bar.style.width = `${percentage}%`;
-            if(text) text.innerText = `${totalRendered} / ${TARGET_HOURS} Hrs`;
-            if(status) {
-                status.innerText = totalRendered >= TARGET_HOURS ? 'Completed' : 'In Progress';
-            }
+
+            if (coverDisplay) coverDisplay.textContent = `${totalRendered} / ${TARGET_HOURS}`;
+            if (bar) bar.style.width = `${percentage}%`;
+            if (text) text.textContent = `${totalRendered} / ${TARGET_HOURS} Hrs`;
+            if (status) status.textContent = totalRendered >= TARGET_HOURS ? 'Completed' : 'In Progress';
         }
     </script>
 </body>
